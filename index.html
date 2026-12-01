@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estatística Aplicada na Prática</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: cabeçalho, índice de posts e artigos numa coluna de leitura */
+:root{
+  --bg:#F5F7FA; --paper:#FFFFFF; --ink:#16212E; --muted:#56657A; --line:#DCE3EC;
+  --accent:#1D5FA8; --accent-soft:#E6EEF8; --ok:#1F7A4D; --ok-soft:#E5F3EC;
+  --bar:#7FA6D6; --grid:#E9EEF4;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F151D; --paper:#161F2A; --ink:#E5ECF4; --muted:#9AA9BC; --line:#2A3746;
+  --accent:#7FB2EE; --accent-soft:#1B2B40; --ok:#6FCF9C; --ok-soft:#15301F;
+  --bar:#3D6BA3; --grid:#1D2733; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0F151D; --paper:#161F2A; --ink:#E5ECF4; --muted:#9AA9BC; --line:#2A3746;
+  --accent:#7FB2EE; --accent-soft:#1B2B40; --ok:#6FCF9C; --ok-soft:#15301F;
+  --bar:#3D6BA3; --grid:#1D2733; color-scheme:dark }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.8;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:0 6rem}
+.wrap{max-width:760px;margin:0 auto}
+header.top{padding-block:5rem 3.5rem;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.25}
+h1{font-size:clamp(2rem,6vw,2.9rem);margin:.6rem 0 1.4rem}
+h2{font-size:1.7rem;margin:0 0 1.5rem}
+h3{font-size:1.15rem;margin:2.8rem 0 1rem}
+p{margin:1.1rem 0}
+.lead{color:var(--muted);font-size:1.1rem;max-width:60ch}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin:3rem 0 0;padding:0;list-style:none;counter-reset:p}
+.toc a{display:flex;gap:.8rem;align-items:baseline;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:8px;background:var(--paper);text-decoration:none;color:var(--ink);height:100%;box-sizing:border-box;line-height:1.5}
+.toc a:hover{border-color:var(--accent)}
+.toc .n{font-family:var(--f-mono);font-size:.8rem;color:var(--accent)}
+article{padding-block:5rem 3rem;border-bottom:1px solid var(--line)}
+.formula{font-family:var(--f-mono);background:var(--accent-soft);padding:1.2rem 1.4rem;border-radius:6px;margin:1.5rem 0;overflow-x:auto;line-height:2.1}
+.formula b{color:var(--accent);font-weight:600}
+.ex{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1.8rem 2rem;margin:2.5rem 0}
+.ex h4{font-family:var(--f-display);margin:0 0 1rem;font-size:1.05rem;line-height:1.35}
+.ex .src{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+.ex ol{padding-left:1.4rem;margin:1.2rem 0}
+.ex li{margin:.9rem 0}
+.ex li .formula{margin:1rem 0}
+.tbl{overflow-x:auto;margin:1.6rem 0}
+table{border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:.65rem .9rem;text-align:right;white-space:nowrap}
+th{font-family:var(--f-display);font-weight:500;color:var(--muted);text-align:right}
+th:first-child,td:first-child{text-align:left}
+tfoot td{font-weight:600}
+code,.m{font-family:var(--f-mono);font-size:.92em}
+figure{margin:2.2rem 0}
+figure svg{width:100%;height:auto;display:block;max-width:100%}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:.8rem;line-height:1.6}
+svg text{fill:var(--muted);font-family:var(--f-mono);font-size:11px}
+footer{color:var(--muted);font-size:.85rem;padding-top:3.5rem}
+@media (max-width:600px){
+  header.top{padding-block:3.5rem 2.5rem}
+  article{padding-block:3.5rem 2rem}
+  .ex{padding:1.3rem 1.2rem}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">ADS · FATEC · Estatística Aplicada</div>
+  <h1>Estatística Aplicada na Prática</h1>
+  <p class="lead">Estatística ajuda a entender dados: resumir uma tabela enorme, ver se duas coisas estão relacionadas e calcular a chance de algo acontecer. Cada tópico abaixo explica a ideia, mostra a fórmula e resolve um exercício do começo ao fim. Vale seguir na ordem, porque um tópico usa o que veio antes.</p>
+  <ol class="toc">
+    <li><a href="#frequencias"><span class="n">01</span>Distribuição de frequências (Sturges)</a></li>
+    <li><a href="#graficos"><span class="n">02</span>Histograma e polígono de frequências</a></li>
+    <li><a href="#medidas"><span class="n">03</span>Média, variância, desvio-padrão e CV</a></li>
+    <li><a href="#regressao"><span class="n">04</span>Correlação e regressão linear</a></li>
+    <li><a href="#probabilidade"><span class="n">05</span>Probabilidade e eventos</a></li>
+    <li><a href="#va-discreta"><span class="n">06</span>Variáveis aleatórias discretas</a></li>
+    <li><a href="#binomial"><span class="n">07</span>Distribuição binomial</a></li>
+    <li><a href="#poisson"><span class="n">08</span>Distribuição de Poisson</a></li>
+    <li><a href="#normal"><span class="n">09</span>Distribuição normal</a></li>
+  </ol>
+</header>
+
+<!-- 01 -->
+<article id="frequencias">
+  <div class="eyebrow">01 · Estatística descritiva</div>
+  <h2>Distribuição de frequências com a regra de Sturges</h2>
+  <p>Com 40 ou 100 números soltos na sua frente, fica difícil enxergar qualquer coisa. A tabela de frequências resolve isso: você separa os valores em faixas, chamadas classes, e conta quantos caem em cada uma. Aí fica fácil ver onde os dados se concentram.</p>
+  <h3>Como montar a tabela</h3>
+  <p>1. Calcule a amplitude total, que é a distância entre o maior e o menor valor.</p>
+  <div class="formula">AT = x<sub>máx</sub> − x<sub>mín</sub></div>
+  <p>2. Descubra quantas classes usar. A regra de Sturges dá esse número a partir do tamanho da amostra <span class="m">n</span>.</p>
+  <div class="formula">k = 1 + 3,322 · log<sub>10</sub>(n)</div>
+  <p>3. Calcule a largura de cada classe dividindo a amplitude pelo número de classes. Arredonde para cima, senão o maior valor pode ficar de fora.</p>
+  <div class="formula">h = AT ÷ k</div>
+  <p>4. Escreva as classes no formato <span class="m">L<sub>i</sub> |— L<sub>s</sub></span>. O símbolo quer dizer que o limite inferior entra na classe e o superior não. Depois é só contar.</p>
+  <p>Além da contagem f<sub>i</sub> (frequência absoluta), a tabela costuma ter o ponto médio da classe x<sub>i</sub>, a frequência relativa fr (f<sub>i</sub> dividido por n) e a frequência acumulada Fac, que vai somando as contagens de cima para baixo.</p>
+
+  <div class="ex">
+    <div class="src">Exemplo resolvido</div>
+    <h4>Unidades compradas por 40 revendedores</h4>
+    <p>Dados: 10, 15, 25, 21, 6, 23, 15, 21, 26, 32, 9, 14, 19, 20, 32, 18, 16, 26, 24, 20, 7, 18, 17, 28, 35, 22, 19, 39, 18, 21, 15, 18, 22, 20, 25, 28, 30, 16, 12, 20.</p>
+    <ol>
+      <li>Temos n = 40, o menor valor é 6 e o maior é 39. Então <span class="m">AT = 39 − 6 = 33</span>.</li>
+      <li><span class="m">k = 1 + 3,322 · log(40) = 1 + 3,322 · 1,602 ≈ 6,32</span>. Usamos 6 classes.</li>
+      <li><span class="m">h = 33 ÷ 6 = 5,5</span>. Arredondando para cima, cada classe tem largura 6.</li>
+      <li>Começando no menor valor: 6 |— 12, 12 |— 18, e assim por diante até cobrir o 39.</li>
+    </ol>
+    <div class="tbl"><table>
+      <thead><tr><th>Classe</th><th>f<sub>i</sub></th><th>x<sub>i</sub></th><th>fr (%)</th><th>Fac</th></tr></thead>
+      <tbody>
+        <tr><td>6 |— 12</td><td>4</td><td>9</td><td>10,0</td><td>4</td></tr>
+        <tr><td>12 |— 18</td><td>8</td><td>15</td><td>20,0</td><td>12</td></tr>
+        <tr><td>18 |— 24</td><td>16</td><td>21</td><td>40,0</td><td>28</td></tr>
+        <tr><td>24 |— 30</td><td>7</td><td>27</td><td>17,5</td><td>35</td></tr>
+        <tr><td>30 |— 36</td><td>4</td><td>33</td><td>10,0</td><td>39</td></tr>
+        <tr><td>36 |— 42</td><td>1</td><td>39</td><td>2,5</td><td>40</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total</td><td>40</td><td></td><td>100</td><td></td></tr></tfoot>
+    </table></div>
+    <p>Lendo a tabela: 40% dos revendedores compraram entre 18 e 24 unidades no mês.</p>
+  </div>
+</article>
+
+<!-- 02 -->
+<article id="graficos">
+  <div class="eyebrow">02 · Estatística descritiva</div>
+  <h2>Histograma e polígono de frequências</h2>
+  <p>Com a tabela pronta, dá para desenhar a distribuição e ver o formato dos dados de uma vez.</p>
+  <p>No histograma, cada classe vira uma barra. A base da barra é a classe e a altura é a frequência f<sub>i</sub>. As barras ficam encostadas porque uma classe termina exatamente onde a próxima começa.</p>
+  <p>O polígono de frequências é uma linha que liga os pontos médios (x<sub>i</sub>) no topo de cada barra. Para a linha começar e terminar no eixo, acrescente uma classe vazia antes da primeira e outra depois da última, as duas com frequência zero.</p>
+  <div class="ex">
+    <div class="src">Exemplo resolvido</div>
+    <h4>Gráficos da tabela dos revendedores</h4>
+    <figure><svg id="hist" viewBox="0 0 540 300" role="img" aria-label="Histograma com polígono de frequências: classes de 6 a 42, pico de 16 na classe 18 a 24"></svg>
+      <figcaption>As barras formam o histograma. A linha com pontos é o polígono, que fecha em x = 3 e x = 45 com frequência zero.</figcaption></figure>
+    <p>O pico fica no meio, entre 18 e 24 unidades. O lado direito se estende um pouco mais que o esquerdo por causa do revendedor que comprou 39.</p>
+  </div>
+</article>
+
+<!-- 03 -->
+<article id="medidas">
+  <div class="eyebrow">03 · Estatística descritiva</div>
+  <h2>Média, variância, desvio-padrão e coeficiente de variação</h2>
+  <p>A média mostra onde fica o centro dos dados. A variância e o desvio-padrão mostram o quanto os valores se afastam dessa média. O coeficiente de variação (CV) coloca esse afastamento em porcentagem, e assim dá para comparar conjuntos com unidades ou tamanhos diferentes.</p>
+  <h3>Fórmulas para dados agrupados em classes</h3>
+  <div class="formula">
+    <b>Média:</b> x̄ = Σ(f<sub>i</sub> · x<sub>i</sub>) ÷ n<br>
+    <b>Variância (amostra):</b> s² = Σ f<sub>i</sub>(x<sub>i</sub> − x̄)² ÷ (n − 1)<br>
+    <b>Desvio-padrão:</b> s = √s²<br>
+    <b>Coef. de variação:</b> CV = (s ÷ x̄) · 100%
+  </div>
+  <p>Se os dados forem da população inteira, divida por <span class="m">n</span> em vez de <span class="m">n − 1</span>. No exemplo abaixo os 40 revendedores são uma amostra, então usamos n − 1.</p>
+  <p>Para ler o CV: até 15% a dispersão é baixa, entre 15% e 30% é média, e acima de 30% é alta.</p>
+  <div class="ex">
+    <div class="src">Exemplo resolvido</div>
+    <h4>Medidas da tabela dos revendedores</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>Classe</th><th>f<sub>i</sub></th><th>x<sub>i</sub></th><th>f<sub>i</sub>·x<sub>i</sub></th><th>x<sub>i</sub> − x̄</th><th>f<sub>i</sub>(x<sub>i</sub> − x̄)²</th></tr></thead>
+      <tbody>
+        <tr><td>6 |— 12</td><td>4</td><td>9</td><td>36</td><td>−12,3</td><td>605,16</td></tr>
+        <tr><td>12 |— 18</td><td>8</td><td>15</td><td>120</td><td>−6,3</td><td>317,52</td></tr>
+        <tr><td>18 |— 24</td><td>16</td><td>21</td><td>336</td><td>−0,3</td><td>1,44</td></tr>
+        <tr><td>24 |— 30</td><td>7</td><td>27</td><td>189</td><td>5,7</td><td>227,43</td></tr>
+        <tr><td>30 |— 36</td><td>4</td><td>33</td><td>132</td><td>11,7</td><td>547,56</td></tr>
+        <tr><td>36 |— 42</td><td>1</td><td>39</td><td>39</td><td>17,7</td><td>313,29</td></tr>
+      </tbody>
+      <tfoot><tr><td>Σ</td><td>40</td><td></td><td>852</td><td></td><td>2012,40</td></tr></tfoot>
+    </table></div>
+    <ol>
+      <li>Média: <span class="m">x̄ = 852 ÷ 40 = <strong>21,3</strong> unidades</span>.</li>
+      <li>Variância: <span class="m">s² = 2012,40 ÷ 39 ≈ <strong>51,60</strong></span>.</li>
+      <li>Desvio-padrão: <span class="m">s = √51,60 ≈ <strong>7,18</strong> unidades</span>.</li>
+      <li>CV: <span class="m">7,18 ÷ 21,3 · 100 ≈ <strong>33,7%</strong></span>. Passou de 30%, então a dispersão é alta.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- 04 -->
+<article id="regressao">
+  <div class="eyebrow">04 · Relação entre variáveis</div>
+  <h2>Correlação e regressão linear</h2>
+  <p>Às vezes temos duas variáveis, x e y, e queremos saber se uma cresce quando a outra cresce. O diagrama de dispersão mostra isso num gráfico de pontos. O coeficiente de correlação de Pearson (r) mede o quanto os pontos se aproximam de uma reta, e a reta de regressão serve para prever valores de y.</p>
+  <h3>Fórmulas</h3>
+  <div class="formula">
+    <b>r</b> = [nΣxy − ΣxΣy] ÷ √{[nΣx² − (Σx)²] · [nΣy² − (Σy)²]}<br>
+    <b>ŷ</b> = a·x + b, &nbsp; a = [nΣxy − ΣxΣy] ÷ [nΣx² − (Σx)²], &nbsp; b = ȳ − a·x̄
+  </div>
+  <p>O valor de r fica sempre entre −1 e 1. Perto de 1, as duas variáveis sobem juntas. Perto de −1, quando uma sobe a outra desce. Perto de 0, não existe relação linear entre elas.</p>
+  <div class="ex">
+    <div class="src">Exemplo resolvido</div>
+    <h4>Produção de uma indústria de 1980 a 1988</h4>
+    <p>Para facilitar as contas, use <span class="m">x = ano − 1984</span>. Assim x vai de −4 a 4 e <span class="m">Σx = 0</span>, o que corta vários termos das fórmulas.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Ano</th><th>x</th><th>y</th><th>x·y</th><th>x²</th><th>y²</th></tr></thead>
+      <tbody>
+        <tr><td>1980</td><td>−4</td><td>34</td><td>−136</td><td>16</td><td>1156</td></tr>
+        <tr><td>1981</td><td>−3</td><td>36</td><td>−108</td><td>9</td><td>1296</td></tr>
+        <tr><td>1982</td><td>−2</td><td>36</td><td>−72</td><td>4</td><td>1296</td></tr>
+        <tr><td>1983</td><td>−1</td><td>38</td><td>−38</td><td>1</td><td>1444</td></tr>
+        <tr><td>1984</td><td>0</td><td>41</td><td>0</td><td>0</td><td>1681</td></tr>
+        <tr><td>1985</td><td>1</td><td>42</td><td>42</td><td>1</td><td>1764</td></tr>
+        <tr><td>1986</td><td>2</td><td>43</td><td>86</td><td>4</td><td>1849</td></tr>
+        <tr><td>1987</td><td>3</td><td>44</td><td>132</td><td>9</td><td>1936</td></tr>
+        <tr><td>1988</td><td>4</td><td>46</td><td>184</td><td>16</td><td>2116</td></tr>
+      </tbody>
+      <tfoot><tr><td>Σ</td><td>0</td><td>360</td><td>90</td><td>60</td><td>14538</td></tr></tfoot>
+    </table></div>
+    <figure><svg id="scatter" viewBox="0 0 540 300" role="img" aria-label="Diagrama de dispersão da produção de 1980 a 1988 com reta ajustada"></svg>
+      <figcaption>Os pontos são a produção de cada ano. A linha é a reta ŷ = 1,5x + 40, prolongada até 1979.</figcaption></figure>
+    <ol>
+      <li>Com n = 9: <span class="m">nΣxy − ΣxΣy = 9·90 − 0 = 810</span>; <span class="m">nΣx² − (Σx)² = 9·60 = 540</span>; <span class="m">nΣy² − (Σy)² = 9·14538 − 360² = 1242</span>.</li>
+      <li><span class="m">r = 810 ÷ √(540 · 1242) = 810 ÷ 818,93 ≈ <strong>0,9891</strong></span>. A correlação é positiva e muito forte.</li>
+      <li><span class="m">a = 810 ÷ 540 = 1,5</span> e <span class="m">b = ȳ − a·x̄ = 40 − 0 = 40</span>, então <strong>ŷ = 1,5x + 40</strong>.</li>
+      <li>Para estimar 1979: <span class="m">x = 1979 − 1984 = −5</span>, logo <span class="m">ŷ = 1,5·(−5) + 40 = <strong>32,5</strong> t</span>.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- 05 -->
+<article id="probabilidade">
+  <div class="eyebrow">05 · Probabilidade</div>
+  <h2>Probabilidade e eventos</h2>
+  <p>Probabilidade é a chance de um evento acontecer, num número entre 0 e 1. Quando todos os resultados têm a mesma chance, a conta é direta:</p>
+  <div class="formula">P(A) = casos favoráveis ÷ casos possíveis</div>
+  <h3>Regras principais</h3>
+  <div class="formula">
+    <b>Complementar:</b> P(não A) = 1 − P(A)<br>
+    <b>União (ou):</b> P(A ∪ B) = P(A) + P(B) − P(A ∩ B)<br>
+    <b>Interseção (e), eventos dependentes:</b> P(A ∩ B) = P(A) · P(B | A)
+  </div>
+  <p>Quando A e B não podem acontecer ao mesmo tempo (eventos mutuamente exclusivos), P(A ∩ B) = 0 e a união vira uma soma simples.</p>
+  <div class="ex">
+    <div class="src">Exemplo resolvido</div>
+    <h4>30 mulheres por estado civil e cor do cabelo</h4>
+    <p>Comece somando cada linha e cada coluna. Os totais aparecem em quase todas as respostas.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Estado civil</th><th>Loira</th><th>Morena</th><th>Ruiva</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>Casada</td><td>5</td><td>8</td><td>3</td><td>16</td></tr>
+        <tr><td>Solteira</td><td>2</td><td>4</td><td>1</td><td>7</td></tr>
+        <tr><td>Viúva</td><td>0</td><td>1</td><td>1</td><td>2</td></tr>
+        <tr><td>Divorciada</td><td>3</td><td>1</td><td>1</td><td>5</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total</td><td>10</td><td>14</td><td>6</td><td>30</td></tr></tfoot>
+    </table></div>
+    <ol>
+      <li>Ser casada: <span class="m">16/30 = 8/15</span></li>
+      <li>Não ser loira (complementar): <span class="m">1 − 10/30 = 20/30 = 2/3</span></li>
+      <li>Não ser morena nem ruiva, que é o mesmo que ser loira: <span class="m">10/30 = 1/3</span></li>
+      <li>Ser viúva: <span class="m">2/30 = 1/15</span></li>
+      <li>Solteira ou casada (não dá para ser as duas, então soma): <span class="m">(7 + 16)/30 = 23/30</span></li>
+      <li>Loira e casada (é só olhar a célula da tabela): <span class="m">5/30 = 1/6</span></li>
+      <li>Morena e solteira: <span class="m">4/30 = 2/15</span></li>
+      <li>Viúva e ruiva: <span class="m">1/30</span></li>
+    </ol>
+  </div>
+  <div class="ex">
+    <div class="src">Exemplo resolvido</div>
+    <h4>Rifa de 15 números, dois prêmios, você tem 3 números</h4>
+    <p>Os prêmios são sorteados um de cada vez e o número sorteado não volta. Para ganhar os dois, você precisa ganhar o primeiro (G<sub>1</sub>) <em>e</em> o segundo (G<sub>2</sub>).</p>
+    <ol>
+      <li><span class="m">P(G<sub>1</sub>) = 3/15</span>.</li>
+      <li>Se você ganhou o primeiro, sobram 14 números e 2 são seus: <span class="m">P(G<sub>2</sub> | G<sub>1</sub>) = 2/14</span>.</li>
+      <li><span class="m">P(G<sub>1</sub> ∩ G<sub>2</sub>) = 3/15 · 2/14 = 6/210 = <strong>1/35</strong></span>.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- 06 -->
+<article id="va-discreta">
+  <div class="eyebrow">06 · Variáveis aleatórias</div>
+  <h2>Variáveis aleatórias discretas: esperança e variância</h2>
+  <p>Uma variável aleatória X dá um número para cada resultado de um experimento. Ela é discreta quando os valores possíveis podem ser contados: 0, 1, 2 e assim por diante. A função de probabilidade lista cada valor com a sua chance, e essas chances somadas têm que dar 1.</p>
+  <div class="formula">
+    <b>Esperança:</b> E(X) = Σ x · P(x)<br>
+    <b>Variância:</b> Var(X) = E(X²) − [E(X)]², &nbsp; com E(X²) = Σ x² · P(x)<br>
+    <b>Desvio-padrão:</b> σ = √Var(X)
+  </div>
+  <p>A esperança é a média que você esperaria ver se repetisse o experimento muitas vezes.</p>
+  <h3>Propriedades (a e b são constantes)</h3>
+  <div class="formula">
+    E(aX + b) = a·E(X) + b<br>
+    Var(aX + b) = a²·Var(X)
+  </div>
+  <p>Na variância o b desaparece, porque somar o mesmo valor a todos os resultados muda a média mas não muda o quanto eles se espalham.</p>
+  <div class="ex">
+    <div class="src">Exemplo resolvido</div>
+    <h4>Duas urnas e o número de bolas brancas</h4>
+    <p>A urna A tem 3 brancas e 2 pretas, então P(branca) = 3/5. A urna B tem 5 brancas e 1 preta, então P(branca) = 5/6. Tiramos uma bola de cada urna, e X é o número de bolas brancas.</p>
+    <ol>
+      <li>X pode valer 0, 1 ou 2.</li>
+      <li>Como uma urna não interfere na outra, multiplicamos as probabilidades:
+        <div class="tbl"><table>
+          <thead><tr><th>x</th><th>Como acontece</th><th>P(X = x)</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>preta e preta: 2/5 · 1/6</td><td>2/30 ≈ 0,0667</td></tr>
+            <tr><td>1</td><td>branca e preta ou preta e branca: 3/5·1/6 + 2/5·5/6</td><td>13/30 ≈ 0,4333</td></tr>
+            <tr><td>2</td><td>branca e branca: 3/5 · 5/6</td><td>15/30 = 0,5</td></tr>
+          </tbody>
+        </table></div></li>
+      <li><span class="m">P(0 &lt; X ≤ 2) = P(1) + P(2) = 28/30 ≈ 0,9333</span> e <span class="m">P(X &gt; 1) = P(2) = 0,5</span>.</li>
+      <li><span class="m">E(X) = 0·2/30 + 1·13/30 + 2·15/30 = 43/30 ≈ 1,4333</span>. <span class="m">E(X²) = 13/30 + 4·15/30 = 73/30</span>, então <span class="m">Var(X) = 73/30 − (43/30)² ≈ 0,3789</span> e <span class="m">σ ≈ 0,6155</span>.</li>
+      <li><span class="m">E(5X) = 5 · 1,4333 ≈ 7,1667</span> e <span class="m">E(3X − 4) = 3 · 1,4333 − 4 ≈ 0,3</span>.</li>
+      <li><span class="m">Var(6X) = 36 · 0,3789 ≈ 13,64</span> e <span class="m">Var(3X − 10) = 9 · 0,3789 ≈ 3,41</span>.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- 07 -->
+<article id="binomial">
+  <div class="eyebrow">07 · Distribuições discretas</div>
+  <h2>Distribuição binomial</h2>
+  <p>Use a binomial quando o mesmo experimento se repete n vezes e cada tentativa só tem dois resultados, sucesso ou fracasso. A chance de sucesso p precisa ser igual em todas as tentativas, e uma tentativa não pode influenciar a outra. X conta quantos sucessos saíram.</p>
+  <div class="formula">
+    <b>P(X = k)</b> = C(n, k) · p<sup>k</sup> · (1 − p)<sup>n − k</sup>, &nbsp; C(n, k) = n! ÷ [k!(n − k)!]<br>
+    <b>E(X)</b> = n·p &nbsp;&nbsp; <b>Var(X)</b> = n·p·(1 − p)
+  </div>
+  <div class="ex">
+    <div class="src">Exemplo resolvido</div>
+    <h4>20 títulos, 20% pagos com atraso</h4>
+    <p>Temos n = 20. Se o sucesso for "pago com atraso", p = 0,2.</p>
+    <ol>
+      <li>No máximo dois com atraso: <span class="m">P(X ≤ 2) = P(0) + P(1) + P(2)</span>
+        <div class="formula">P(0) = 0,8<sup>20</sup> ≈ 0,0115<br>P(1) = 20 · 0,2 · 0,8<sup>19</sup> ≈ 0,0576<br>P(2) = 190 · 0,2² · 0,8<sup>18</sup> ≈ 0,1369</div>
+        Somando, dá <span class="m"><strong>≈ 0,2061</strong></span>.</li>
+      <li>No mínimo três sem atraso: agora o sucesso é "pago em dia", com p = 0,8. Pelo complementar, <span class="m">P(Y ≥ 3) = 1 − P(Y ≤ 2)</span>. Ter só 2 ou menos títulos pagos em dia entre 20 é quase impossível (≈ 0,00000000003), então a resposta é <strong>≈ 1</strong>.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- 08 -->
+<article id="poisson">
+  <div class="eyebrow">08 · Distribuições discretas</div>
+  <h2>Distribuição de Poisson</h2>
+  <p>A Poisson conta quantas vezes algo acontece dentro de um intervalo, que pode ser de tempo, de espaço ou de quantidade, quando você conhece a média λ desse intervalo. Clientes por hora, erros por página e defeitos por lote são casos típicos.</p>
+  <div class="formula">
+    <b>P(X = k)</b> = e<sup>−λ</sup> · λ<sup>k</sup> ÷ k!<br>
+    <b>E(X)</b> = λ &nbsp;&nbsp; <b>Var(X)</b> = λ &nbsp;&nbsp; <b>σ</b> = √λ
+  </div>
+  <p>Ela também substitui a binomial quando n é grande e p é pequeno. Nesse caso, use λ = n·p.</p>
+  <div class="ex">
+    <div class="src">Exemplo resolvido</div>
+    <h4>Média de 6 clientes por hora no posto</h4>
+    <ol>
+      <li>Exatamente 3 clientes: <span class="m">P(X = 3) = e<sup>−6</sup> · 6³ ÷ 3! = 0,002479 · 216 ÷ 6 ≈ <strong>0,0892</strong></span>.</li>
+      <li>No máximo 3: <span class="m">P(X ≤ 3) = P(0) + P(1) + P(2) + P(3) = 0,0025 + 0,0149 + 0,0446 + 0,0892 ≈ <strong>0,1512</strong></span>.</li>
+      <li><span class="m">E(X) = λ = <strong>6</strong></span> e <span class="m">σ = √6 ≈ <strong>2,45</strong></span>.</li>
+    </ol>
+  </div>
+  <div class="ex">
+    <div class="src">Exemplo resolvido</div>
+    <h4>0,2% de peças defeituosas, caixa com 50 peças</h4>
+    <p>A rigor isso é uma binomial com n = 50 e p = 0,002. Como n é grande e p é pequeno, dá para usar a Poisson com <span class="m">λ = 50 · 0,002 = 0,1</span>.</p>
+    <ol>
+      <li>Nenhuma defeituosa: <span class="m">P(0) = e<sup>−0,1</sup> ≈ <strong>0,9048</strong></span>.</li>
+      <li>Exatamente uma: <span class="m">P(1) = e<sup>−0,1</sup> · 0,1 ≈ <strong>0,0905</strong></span>.</li>
+    </ol>
+    <p>Fazendo pela binomial daria 0,9047 e 0,0907. A diferença é mínima, por isso a aproximação vale a pena: a conta fica bem mais curta.</p>
+  </div>
+</article>
+
+<!-- 09 -->
+<article id="normal">
+  <div class="eyebrow">09 · Distribuições contínuas</div>
+  <h2>Distribuição normal</h2>
+  <p>A normal é a curva em forma de sino. Ela é simétrica em torno da média μ, e o desvio-padrão σ diz se o sino é mais estreito ou mais largo. Como a variável é contínua, não faz sentido perguntar a chance de um valor exato. Calculamos a chance de um intervalo, que é a área debaixo da curva.</p>
+  <p>Para usar a tabela, transforme X na normal padrão Z, que tem média 0 e desvio 1:</p>
+  <div class="formula"><b>z</b> = (x − μ) ÷ σ</div>
+  <p>A tabela mais comum dá a área entre 0 e z. Alguns valores aparecem tanto que vale decorar: z = 1 → 0,3413; z = 2 → 0,4772; z = 2,5 → 0,4938; z = 3 → 0,4987.</p>
+  <figure><svg id="bell" viewBox="0 0 540 240" role="img" aria-label="Curva normal com média 50 e desvio 4, área sombreada à esquerda de 60"></svg>
+    <figcaption>Exemplo do custo unitário: X ~ N(50, 4²). A área sombreada é P(X &lt; 60), a chance de o custo ficar abaixo do preço de venda.</figcaption></figure>
+  <div class="ex">
+    <div class="src">Exemplo resolvido</div>
+    <h4>X normal com média 20 e desvio-padrão 2</h4>
+    <ol>
+      <li><span class="m">P(20 &lt; X &lt; 24)</span>: z vai de 0 a (24 − 20)/2 = 2. Área = <strong>0,4772</strong>.</li>
+      <li><span class="m">P(18 &lt; X &lt; 26)</span>: z vai de −1 a 3. Área = 0,3413 + 0,4987 = <strong>0,8400</strong>.</li>
+      <li><span class="m">P(16 &lt; X &lt; 28)</span>: z vai de −2 a 4. Área = 0,4772 + 0,5000 = <strong>0,9772</strong>.</li>
+    </ol>
+    <p>Quando o intervalo cruza a média, some as duas áreas, uma de cada lado. Para z = 4 a área é praticamente 0,5, porque quase toda a metade direita da curva fica antes desse ponto.</p>
+  </div>
+  <div class="ex">
+    <div class="src">Exemplo resolvido</div>
+    <h4>Custo unitário normal com média 50 e desvio 4, preço de venda 60</h4>
+    <p>Dá prejuízo quando o custo passa do preço de venda, então queremos <span class="m">P(X &gt; 60)</span>. Primeiro, <span class="m">z = (60 − 50)/4 = 2,5</span>.</p>
+    <ol>
+      <li><span class="m">P(X &lt; 60) = 0,5 + 0,4938 = 0,9938 = 99,38%</span>.</li>
+      <li><span class="m">P(X &gt; 60) = 0,5 − 0,4938 = 0,0062 = <strong>0,62%</strong></span>.</li>
+    </ol>
+    <p>A chance de prejuízo é de 0,62%, menos de 1 em cada 100 unidades.</p>
+  </div>
+</article>
+
+<footer>Estatística Aplicada · ADS · FATEC · Prof. Luciano O. Condori · 2026</footer>
+</div>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function el(svg,tag,attrs,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;svg.appendChild(e);return e;}
+  // Histograma + polígono
+  var h=document.getElementById("hist");
+  var cls=[[6,4],[12,8],[18,16],[24,7],[30,4],[36,1]];
+  var X=function(v){return 50+(v-0)*470/48;}, Y=function(f){return 260-f*220/18;};
+  for(var f=0;f<=18;f+=3){el(h,"line",{x1:50,x2:520,y1:Y(f),y2:Y(f),stroke:"var(--grid)","stroke-width":1});el(h,"text",{x:42,y:Y(f)+4,"text-anchor":"end"},f);}
+  cls.forEach(function(c){el(h,"rect",{x:X(c[0]),y:Y(c[1]),width:X(c[0]+6)-X(c[0]),height:260-Y(c[1]),fill:"var(--bar)",stroke:"var(--paper)","stroke-width":1.5});
+    el(h,"text",{x:X(c[0]+3),y:Y(c[1])-6,"text-anchor":"middle",style:"fill:var(--ink)"},c[1]);});
+  [0,6,12,18,24,30,36,42,48].forEach(function(v){el(h,"text",{x:X(v),y:278,"text-anchor":"middle"},v);});
+  el(h,"line",{x1:50,x2:520,y1:260,y2:260,stroke:"var(--muted)"});
+  var pts=[[3,0]].concat(cls.map(function(c){return[c[0]+3,c[1]];})).concat([[45,0]]);
+  el(h,"polyline",{points:pts.map(function(p){return X(p[0])+","+Y(p[1]);}).join(" "),fill:"none",stroke:"var(--accent)","stroke-width":2.5});
+  pts.forEach(function(p){el(h,"circle",{cx:X(p[0]),cy:Y(p[1]),r:4,fill:"var(--accent)"});});
+  el(h,"text",{x:285,y:296,"text-anchor":"middle"},"unidades adquiridas");
+  el(h,"text",{x:14,y:150,"text-anchor":"middle",transform:"rotate(-90 14 150)"},"fi");
+  // Dispersão
+  var s=document.getElementById("scatter");
+  var ys=[34,36,36,38,41,42,43,44,46];
+  var SX=function(yr){return 60+(yr-1979)*460/9;}, SY=function(v){return 260-(v-30)*220/18;};
+  for(var v=30;v<=48;v+=3){el(s,"line",{x1:60,x2:520,y1:SY(v),y2:SY(v),stroke:"var(--grid)"});el(s,"text",{x:52,y:SY(v)+4,"text-anchor":"end"},v);}
+  for(var yr=1979;yr<=1988;yr++)el(s,"text",{x:SX(yr),y:278,"text-anchor":"middle"},"'"+String(yr).slice(2));
+  el(s,"line",{x1:60,x2:520,y1:260,y2:260,stroke:"var(--muted)"});
+  el(s,"line",{x1:SX(1979),y1:SY(32.5),x2:SX(1988),y2:SY(46),stroke:"var(--accent)","stroke-width":2});
+  ys.forEach(function(v,i){el(s,"circle",{cx:SX(1980+i),cy:SY(v),r:5,fill:"var(--ink)"});});
+  el(s,"circle",{cx:SX(1979),cy:SY(32.5),r:5,fill:"var(--paper)",stroke:"var(--accent)","stroke-width":2});
+  el(s,"text",{x:SX(1979)+10,y:SY(32.5)-8,style:"fill:var(--accent)"},"1979: 32,5");
+  el(s,"text",{x:290,y:296,"text-anchor":"middle"},"ano");
+  el(s,"text",{x:14,y:150,"text-anchor":"middle",transform:"rotate(-90 14 150)"},"produção (t)");
+  // Normal
+  var b=document.getElementById("bell");
+  var mu=50,sd=4,BX=function(x){return 30+(x-34)*480/32;},pdf=function(x){return Math.exp(-0.5*Math.pow((x-mu)/sd,2));},BY=function(p){return 200-p*170;};
+  var area="M"+BX(34)+",200",curve="";
+  for(var x=34;x<=66.001;x+=0.25){var pt=BX(x)+","+BY(pdf(x));curve+=(curve?" L":"M")+pt;if(x<=60)area+=" L"+pt;}
+  area+=" L"+BX(60)+",200 Z";
+  el(b,"path",{d:area,fill:"var(--accent-soft)"});
+  el(b,"path",{d:curve,fill:"none",stroke:"var(--accent)","stroke-width":2.5});
+  el(b,"line",{x1:30,x2:510,y1:200,y2:200,stroke:"var(--muted)"});
+  [38,42,46,50,54,58,62].forEach(function(v){el(b,"text",{x:BX(v),y:218,"text-anchor":"middle"},v);});
+  el(b,"line",{x1:BX(60),x2:BX(60),y1:200,y2:40,stroke:"var(--ink)","stroke-width":2,"stroke-dasharray":"4 3"});
+  el(b,"text",{x:BX(60)+6,y:52,style:"fill:var(--ink)"},"preço = 60 (z = 2,5)");
+  el(b,"text",{x:BX(50),y:150,"text-anchor":"middle",style:"fill:var(--ink)"},"99,38%");
+  el(b,"text",{x:BX(63),y:185,"text-anchor":"middle",style:"fill:var(--ink)"},"0,62%");
+})();
+</script>
+</body>
+</html>
